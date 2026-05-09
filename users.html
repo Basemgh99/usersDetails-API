@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<style>
+
+    .loader-container{
+        position: fixed;
+        top: 50%;
+        left: 50%;
+    }
+   .loader-container .loader {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  border: 10px solid;
+  box-sizing: border-box;
+  animation: animloader 1s linear infinite alternate;
+  background-color: brown;
+}
+@keyframes animloader {
+  0% {
+    border-color: rgb(210, 28, 28) rgba(255, 255, 255, 0) rgba(255, 255, 255, 0) rgba(255, 255, 255, 0);
+  }
+  33% {
+    border-color: rgb(62, 0, 0) white rgba(255, 255, 255, 0) rgba(255, 255, 255, 0);
+  }
+  66% {
+    border-color: rgb(37, 17, 17) white white rgba(255, 255, 255, 0);
+  }
+  100% {
+    border-color: white white white white;
+  }
+} 
+</style>
+<body class="bg-gray-50 min-h-screen p-8 font-sans text-gray-900">
+
+  <h1 class="text-xl font-medium mb-6">User management</h1>
+
+  <!-- Add User Form -->
+  <div class="bg-white border border-gray-200 rounded-xl p-6 mb-6">
+    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest mb-4">Add new user</p>
+
+        <form action="" name="addUserForm">
+    <div class="grid grid-cols-2 gap-4">
+
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-medium text-gray-500">Name</label>
+        <input
+          type="text"
+          name="name"
+          placeholder="Alaa Test"
+          class="px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-medium text-gray-500">Email</label>
+        <input
+          type="email"
+          name="email"
+          placeholder="alaa@example.com"
+          class="px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-medium text-gray-500">Age</label>
+        <input
+          type="number"
+          name="age"
+          placeholder="30"
+          class="px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-medium text-gray-500">Profile image</label>
+        <label class="flex items-center gap-2 px-3 py-2 text-sm border border-dashed border-gray-300 rounded-lg text-gray-400 cursor-pointer hover:border-blue-400 hover:text-blue-500 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="5.5" cy="5.5" r="1" fill="currentColor"/>
+            <path d="M2 11l3-3 2 2 3-3 4 4" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <span>Choose file</span>
+          <input type="file" name="image" class="hidden" accept="image/*" />
+        </label>
+      </div>
+
+    </div>
+
+    <div class="flex justify-end gap-2 mt-5">
+      <button class="px-4 py-2 text-sm border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition cursor-pointer">
+        Reset
+      </button>
+      <button class="px-4 py-2 text-sm bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition cursor-pointer">
+        Add user
+      </button>
+    </div>
+   
+  </div>
+   </form>
+   <div class="loader-container">
+    <span class="loader d-block"></span>
+   </div>
+
+  <!-- Users Table -->
+  <div class="bg-white border border-gray-200 rounded-xl p-6">
+
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <span class="text-base font-medium">All users</span>
+        <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full usersCount"></span>
+      </div>
+      <button class="px-3 py-1.5 text-xs bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition cursor-pointer">
+        + Add
+      </button>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="bg-gray-50">
+            <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-3 py-2.5 border-b border-gray-100 w-10">#</th>
+            <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-3 py-2.5 border-b border-gray-100">Name</th>
+            <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-3 py-2.5 border-b border-gray-100">Image</th>
+            <th class="text-left text-xs font-medium text-gray-400 uppercase tracking-wider px-3 py-2.5 border-b border-gray-100">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody class="users_data">
+
+        
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>
